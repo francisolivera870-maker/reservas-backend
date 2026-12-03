@@ -19,7 +19,7 @@ const getById = async (req, res, next) => {
 
 const create = async (req, res, next) => {
     try {
-        res.status(201).json(await service.create(req.body));
+            res.status(201).json(await service.create({ ...req.body, user: req.user.id }));
     } catch (error) {
         next(error);
     }               
