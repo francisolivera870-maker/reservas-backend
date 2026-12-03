@@ -31,11 +31,9 @@ const register = async ({ name, email, password }) => {
     const link = `${process.env.BASE_URL}/api/auth/verify/${verificationToken}`;
     console.log("Link de verificación:", link);
 
-    try {
-        await sendVerificationEmail(email, link);
-    } catch (error) {
-        console.error("No se pudo enviar el email:", error.message);
-    }
+    sendVerificationEmail(email, link).catch((error) =>
+        console.error("No se pudo enviar el email:", error.message)
+    );
 
     return { message: "Usuario registrado. Revisá tu email para verificar la cuenta." };
 };
