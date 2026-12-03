@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const restaurantRoutes = require("./routes/restaurant.routes");
+const reservationRoutes = require("./routes/reservation.routes");
 const errorHandler = require("./middlewares/errorHandler");
 
 const app = express();
@@ -13,6 +14,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/restaurants", restaurantRoutes);
+app.use("/api/reservations", reservationRoutes);
 
 app.use(errorHandler);
 
